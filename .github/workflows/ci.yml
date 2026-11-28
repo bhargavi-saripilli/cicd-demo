@@ -1,14 +1,16 @@
-[200~name: CI-CD Pipeline
+name: CI-CD Pipeline
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Check HTML
         run: grep -q "<h1>" index.html
 
@@ -17,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Connect using SSH key
         uses: webfactory/ssh-agent@v0.9.0
         with:
@@ -30,4 +33,4 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
           scp index.html "$USER@$HOST:/tmp/index.html"
-          ssh "$USER@$HOST" "sudo install -o www-data -g www-data -m 644 /tmp/index.html /var/www/html/index.html"[201~
+          ssh "$USER@$HOST" "sudo install -o www-data -g www-data -m 644 /tmp/index.html /var/www/html/index.html"
