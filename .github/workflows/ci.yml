@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: say hello
+        run: echo "pipeline is running"
+
+      - name: check the page
+        run: grep -q "<h1>" index.html
